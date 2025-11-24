@@ -1,0 +1,60 @@
+:root {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color: var(--text);
+  background-color: var(--surface);
+}
+
+:root {
+  --surface: #020617;
+  --surface-elevated: #0f172a;
+  --surface-muted: #1e293b;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --border: rgba(148, 163, 184, 0.3);
+  --shadow: 0 25px 50px rgba(15, 23, 42, 0.5);
+}
+
+:root[data-theme='light'] {
+  --surface: #eef2ff;
+  --surface-elevated: #ffffff;
+  --surface-muted: #dde3f4;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --border: rgba(148, 163, 184, 0.4);
+  --shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
