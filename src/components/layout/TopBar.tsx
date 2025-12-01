@@ -1,10 +1,71 @@
+import { useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import ThemeToggle from '@components/common/ThemeToggle'
 import LanguageToggle from '@components/common/LanguageToggle'
+import { useAppSelector } from '@state/store'
+import { collections } from '@data/collections'
+import type { FormEvent } from 'react'
 
 const TopBar = () => {
   const { t } = useTranslation()
+  const [query, setQuery] = useState('')
+  const missions = useAppSelector((state) => state.missions.items)
+  const navigate = useNavigate()
+  const options = useMemo(() => {
+    const missionOptions = missions.map((mission) => ({
+      id: `mission-${mission.id}`,
+      label: `${mission.codename} (${mission.region})`,
+      type: 'mission' as const,
+    }))
+    const collectionOptions = collections.map((collection) => ({
+      id: `collection-${collection.id}`,
+      label: `${collection.title} (collection)` ,
+      type: 'collection' as const,
+    }))
+    return [...missionOptions, ...collectionOptions]
+  }, [missions])
+
+  const resolveAndNavigate = (value: string) => {
+    const normalized = value.trim().toLowerCase()
+    if (!normalized) return false
+
+    const matchFromLabel = options.find((option) => option.label.toLowerCase() === normalized)
+    if (matchFromLabel) {
+      navigate(`/${matchFromLabel.type === 'mission' ? 'missions' : 'collections'}#${matchFromLabel.id}`)
+      return true
+    }
+
+    const missionMatch = missions.find(
+      (mission) =>
+        mission.codename.toLowerCase().includes(normalized) ||
+        mission.region.toLowerCase().includes(normalized) ||
+        mission.lead.toLowerCase().includes(normalized),
+    )
+    if (missionMatch) {
+      navigate(`/missions#${missionMatch.id}`)
+      return true
+    }
+
+    const collectionMatch = collections.find((collection) =>
+      collection.title.toLowerCase().includes(normalized),
+    )
+    if (collectionMatch) {
+      navigate(`/collections#${collectionMatch.id}`)
+      return true
+    }
+
+    navigate('/')
+    return true
+  }
+
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (resolveAndNavigate(query)) {
+      setQuery('')
+    }
+  }
 
   return (
     <header className="topbar">
@@ -15,10 +76,29 @@ const TopBar = () => {
       </div>
 
       <div className="topbar__actions">
-        <label className="search">
+        <form className="search" onSubmit={handleSearch}>
           <Search size={16} />
-          <input placeholder={t('placeholders.search')} />
-        </label>
+          <input
+            type="search"
+            placeholder={t('placeholders.search')}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            aria-label={t('placeholders.search')}
+            list="search-hints"
+          />
+          <datalist id="search-hints">
+            {options.map((option) => (
+              <option
+                key={option.id}
+                value={option.label}
+                onClick={() => {
+                  resolveAndNavigate(option.label)
+                  setQuery('')
+                }}
+              />
+            ))}
+          </datalist>
+        </form>
         <ThemeToggle />
         <LanguageToggle />
       </div>

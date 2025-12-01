@@ -25,6 +25,10 @@ const zh = {
       crewCopy: '三支小队待命，已完成自主帆船联动。',
       fieldNotes: '现场情报',
       signalBoost: '信号增幅',
+      metrics: {
+        health: '健康指数',
+        signal: '信号强度',
+      },
     },
     missions: {
       title: '外勤任务',

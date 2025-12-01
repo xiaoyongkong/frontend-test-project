@@ -22,7 +22,7 @@ const MissionCard = ({ mission, onUpdateStatus, onAddNote }: MissionCardProps) =
   const StatusIcon = statusMap[mission.status].icon
 
   return (
-    <article className="mission-card">
+    <article className="mission-card" id={`mission-${mission.id}`}>
       <header>
         <div>
           <p className="eyebrow">{mission.region}</p>

@@ -48,6 +48,7 @@ const Dashboard = () => {
                     stroke="#10b981"
                     fill="url(#health)"
                     strokeWidth={2}
+                    name={t('dashboard.metrics.health')}
                   />
                   <Area
                     type="natural"
@@ -56,6 +57,7 @@ const Dashboard = () => {
                     fillOpacity={0}
                     strokeWidth={2}
                     strokeDasharray="5 5"
+                    name={t('dashboard.metrics.signal')}
                   />
                 </AreaChart>
               </ResponsiveContainer>

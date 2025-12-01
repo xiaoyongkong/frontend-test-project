@@ -26,6 +26,10 @@ const es = {
       crewCopy: 'Tres tripulaciones en espera con integración completa de naves autónomas.',
       fieldNotes: 'Inteligencia de campo',
       signalBoost: 'Impulso de señal',
+      metrics: {
+        health: 'Índice de salud',
+        signal: 'Intensidad de señal',
+      },
     },
     missions: {
       title: 'Misiones de campo',

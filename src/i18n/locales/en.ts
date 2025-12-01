@@ -26,6 +26,10 @@ const en = {
       crewCopy: 'Three crews on standby with autonomous sailcraft integration complete.',
       fieldNotes: 'Field intel',
       signalBoost: 'Signal boost',
+      metrics: {
+        health: 'Health index',
+        signal: 'Signal strength',
+      },
     },
     missions: {
       title: 'Field Missions',

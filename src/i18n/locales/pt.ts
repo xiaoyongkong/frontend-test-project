@@ -26,6 +26,10 @@ const pt = {
       crewCopy: 'Três equipes em prontidão com integração completa das embarcações autônomas.',
       fieldNotes: 'Inteligência de campo',
       signalBoost: 'Impulsionar sinal',
+      metrics: {
+        health: 'Índice de saúde',
+        signal: 'Intensidade do sinal',
+      },
     },
     missions: {
       title: 'Missões de Campo',

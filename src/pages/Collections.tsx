@@ -38,7 +38,11 @@ const Collections = () => {
 
       <div className="collection-grid">
         {filtered.map((collection) => (
-          <article key={collection.id} className="panel collection-card">
+          <article
+            key={collection.id}
+            className="panel collection-card"
+            id={`collection-${collection.id}`}
+          >
             <header>
               <h3>{collection.title}</h3>
               <p className="muted-text">{collection.biome}</p>
