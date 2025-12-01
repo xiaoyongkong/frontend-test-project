@@ -17,7 +17,7 @@ const TopBar = () => {
       <div className="topbar__actions">
         <label className="search">
           <Search size={16} />
-          <input placeholder="Search instrumentation, crews, regions" />
+          <input placeholder={t('placeholders.search')} />
         </label>
         <ThemeToggle />
         <LanguageToggle />

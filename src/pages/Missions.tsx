@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import MissionCard from '@components/common/MissionCard'
+import FilterSelect from '@components/common/FilterSelect'
 import { useAppDispatch, useAppSelector } from '@state/store'
 import { addMissionNote, updateMissionStatus } from '@state/missionsSlice'
 import type { MissionStatus } from '@state/missionsSlice'
@@ -31,30 +32,27 @@ const Missions = () => {
           <h2>{t('missions.title')}</h2>
         </div>
         <div className="filters">
-          <label>
-            {t('missions.filterRegion')}
-            <select value={regionFilter} onChange={(event) => setRegionFilter(event.target.value)}>
-              <option value="all">All</option>
-              {regions.map((region) => (
-                <option key={region} value={region}>
-                  {region}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            {t('missions.filterStatus')}
-            <select
-              value={statusFilter}
-              onChange={(event) => setStatusFilter(event.target.value as MissionStatus | 'all')}
-            >
-              <option value="all">All</option>
-              <option value="scheduled">Scheduled</option>
-              <option value="active">Active</option>
-              <option value="complete">Complete</option>
-              <option value="hold">Hold</option>
-            </select>
-          </label>
+          <FilterSelect
+            label={t('missions.filterRegion')}
+            value={regionFilter}
+            options={[
+              { value: 'all', label: 'All' },
+              ...regions.map((region) => ({ value: region, label: region })),
+            ]}
+            onChange={(value) => setRegionFilter(value)}
+          />
+          <FilterSelect
+            label={t('missions.filterStatus')}
+            value={statusFilter}
+            options={[
+              { value: 'all', label: t('missions.status.all') },
+              { value: 'scheduled', label: t('missions.status.scheduled') },
+              { value: 'active', label: t('missions.status.active') },
+              { value: 'complete', label: t('missions.status.complete') },
+              { value: 'hold', label: t('missions.status.hold') },
+            ]}
+            onChange={(value) => setStatusFilter(value as MissionStatus | 'all')}
+          />
         </div>
       </header>
       <div className="mission-grid">

@@ -7,8 +7,10 @@ describe('Missions page', () => {
   it('filters by mission status and updates dispatch buttons', () => {
     renderWithProviders(<Missions />)
 
-    const statusSelect = screen.getByLabelText(/Status/i)
-    fireEvent.change(statusSelect, { target: { value: 'hold' } })
+    const statusFilter = screen.getByRole('button', { name: /status filter/i })
+    fireEvent.click(statusFilter)
+    const holdOption = screen.getByRole('option', { name: /hold/i })
+    fireEvent.click(holdOption)
     expect(screen.getByText(/Lumen Ridge Detox/i)).toBeInTheDocument()
 
     const completeButton = screen.getAllByRole('button', { name: /Complete/i })[0]

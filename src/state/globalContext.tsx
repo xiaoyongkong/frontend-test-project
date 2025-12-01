@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useReducer } from 'react'
 import i18n from '@/i18n'
 
 export type Theme = 'light' | 'dark'
-export type Language = 'en' | 'pt'
+export type Language = 'en' | 'pt' | 'es' | 'zh'
 
 type GlobalState = {
   theme: Theme

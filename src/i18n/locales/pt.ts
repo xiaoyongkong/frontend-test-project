@@ -1,0 +1,90 @@
+const pt = {
+  translation: {
+    heroTitle: 'Centro de Comando Conservatório das Marés',
+    heroSubtitle:
+      'Coordenando missões de resgate de recifes, telemetria de laboratório e dados culturais em tempo real.',
+    cta: 'Lançar nova iniciativa',
+    nav: {
+      dashboard: 'Painel',
+      missions: 'Missões',
+      collections: 'Coleções',
+      labs: 'Laboratórios',
+    },
+    stats: {
+      recoveries: 'Reabilitações concluídas',
+      samples: 'Entradas no catálogo genômico',
+      missions: 'Missões ativas',
+      partners: 'Parceiros comunitários',
+    },
+    dashboard: {
+      tidalHealth: 'Perspectiva de saúde das marés',
+      sonar: 'Assinaturas acústicas',
+      reefPulse: 'Eventos do pulso dos recifes',
+      crewReadiness: 'Prontidão das equipes',
+      sonarCopy: 'Varreduras geoacústicas mostram um corredor estável em três nós.',
+      reefCopy: 'Observadores registraram 18 submissões comunitárias aguardando validação em laboratório.',
+      crewCopy: 'Três equipes em prontidão com integração completa das embarcações autônomas.',
+      fieldNotes: 'Inteligência de campo',
+      signalBoost: 'Impulsionar sinal',
+    },
+    missions: {
+      title: 'Missões de Campo',
+      filterRegion: 'Região',
+      filterStatus: 'Status',
+      crew: 'Equipe',
+      lastPing: 'Último ping',
+      dispatch: 'Atualizar despacho',
+      notes: 'Notas recentes',
+      addInsight: 'Adicionar insight',
+      placeholder: 'Compartilhe uma observação rápida...',
+      intelLabel: 'Inteligência',
+      status: {
+        all: 'Todas',
+        scheduled: 'Agendada',
+        active: 'Ativa',
+        complete: 'Concluída',
+        hold: 'Em espera',
+      },
+    },
+    collections: {
+      title: 'Biblioteca de Espécimes',
+      recentBatches: 'Lotes recentes do biorreator',
+      filterType: 'Tipo de coleção',
+      labels: {
+        temp: 'Temperatura',
+        ph: 'pH',
+        samples: 'Amostras',
+        curator: 'Curadoria',
+      },
+    },
+    labs: {
+      title: 'Pipelines dos laboratórios úmidos',
+      sequencing: 'Linhas de sequenciamento',
+      cryo: 'Cápsulas de criogenia em uso',
+      telemetry: 'Balizas de telemetria',
+      workflowTitle: 'Pipeline de biofabricação',
+      workflowSubtitle: 'Processo adaptativo',
+      workflowSteps: {
+        sample: 'Chegada das amostras',
+        prep: 'Preparação para sequenciamento',
+        analysis: 'Análise',
+        dispatch: 'Despacho',
+        sampleDetail: 'Descompressão no locker de drones 04',
+        prepDetail: 'Metagenoma + metabolômica',
+        analysisDetail: 'Ajuste da resposta imune dos corais via IA',
+        dispatchDetail: 'Envio do protocolo de remediação',
+      },
+    },
+    sidebar: {
+      status: 'Buffer de profundidade estável',
+      beacons: '23 balizas ativas',
+    },
+    theme: 'Tema',
+    language: 'Idioma',
+    placeholders: {
+      search: 'Busque instrumentos, equipes, regiões',
+    },
+  },
+}
+
+export default pt

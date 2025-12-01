@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import { CheckCircle, CircleDashed, Flame, PauseCircle } from 'lucide-react'
 import clsx from 'clsx'
+import { useTranslation } from 'react-i18next'
 import type { Mission, MissionStatus } from '@state/missionsSlice'
 
 type MissionCardProps = {
@@ -9,15 +10,15 @@ type MissionCardProps = {
   onAddNote: (body: string) => void
 }
 
-const statusMap: Record<MissionStatus, { label: string; icon: ComponentType<{ size?: number }> }> =
-  {
-    scheduled: { label: 'Scheduled', icon: CircleDashed },
-    active: { label: 'Active', icon: Flame },
-    complete: { label: 'Complete', icon: CheckCircle },
-    hold: { label: 'Hold', icon: PauseCircle },
-  }
+const statusMap: Record<MissionStatus, { key: string; icon: ComponentType<{ size?: number }> }> = {
+  scheduled: { key: 'scheduled', icon: CircleDashed },
+  active: { key: 'active', icon: Flame },
+  complete: { key: 'complete', icon: CheckCircle },
+  hold: { key: 'hold', icon: PauseCircle },
+}
 
 const MissionCard = ({ mission, onUpdateStatus, onAddNote }: MissionCardProps) => {
+  const { t } = useTranslation()
   const StatusIcon = statusMap[mission.status].icon
 
   return (
@@ -31,7 +32,7 @@ const MissionCard = ({ mission, onUpdateStatus, onAddNote }: MissionCardProps) =
           </p>
         </div>
         <span className={clsx('badge', `badge--${mission.status}`)}>
-          <StatusIcon size={14} /> {statusMap[mission.status].label}
+          <StatusIcon size={14} /> {t(`missions.status.${statusMap[mission.status].key}`)}
         </span>
       </header>
 
@@ -43,11 +44,13 @@ const MissionCard = ({ mission, onUpdateStatus, onAddNote }: MissionCardProps) =
       <footer>
         <div className="mission-card__meta">
           <p>
-            Crew <strong>{mission.crew}</strong>
+            {t('missions.crew')} <strong>{mission.crew}</strong>
           </p>
-          <p>Last ping {mission.lastPing}</p>
+          <p>
+            {t('missions.lastPing')} {mission.lastPing}
+          </p>
         </div>
-        <div className="mission-card__actions">
+        <div className="mission-card__actions" role="group" aria-label="Mission status">
           {(['active', 'complete', 'hold', 'scheduled'] as MissionStatus[]).map((status) => (
             <button
               key={status}
@@ -55,9 +58,10 @@ const MissionCard = ({ mission, onUpdateStatus, onAddNote }: MissionCardProps) =
                 'pill-button',
                 mission.status === status && 'pill-button--active',
               )}
+              type="button"
               onClick={() => onUpdateStatus(status)}
             >
-              {statusMap[status].label}
+              {t(`missions.status.${statusMap[status].key}`)}
             </button>
           ))}
         </div>
@@ -73,10 +77,10 @@ const MissionCard = ({ mission, onUpdateStatus, onAddNote }: MissionCardProps) =
           }}
         >
           <label>
-            <span>Intel</span>
+            <span>{t('missions.intelLabel')}</span>
             <input
               name="note"
-              placeholder="Add real-time telemetry"
+              placeholder={t('missions.placeholder')}
               autoComplete="off"
             />
           </label>

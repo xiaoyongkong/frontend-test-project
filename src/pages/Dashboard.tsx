@@ -91,15 +91,15 @@ const Dashboard = () => {
       <div className="grid triple">
         <article className="panel">
           <h3>{t('dashboard.sonar')}</h3>
-          <p>Geo-acoustic sweeps show a stable ridge corridor across three nodes.</p>
+          <p>{t('dashboard.sonarCopy')}</p>
         </article>
         <article className="panel">
           <h3>{t('dashboard.reefPulse')}</h3>
-          <p>Pulse watchers flagged 18 community submissions needing lab validation.</p>
+          <p>{t('dashboard.reefCopy')}</p>
         </article>
         <article className="panel">
           <h3>{t('dashboard.crewReadiness')}</h3>
-          <p>Three crews on standby with autonomous sailcraft integration complete.</p>
+          <p>{t('dashboard.crewCopy')}</p>
         </article>
       </div>
     </section>

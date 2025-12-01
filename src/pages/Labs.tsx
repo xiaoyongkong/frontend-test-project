@@ -2,15 +2,14 @@ import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { fetchLabMetrics } from '@services/mockApi'
 
-const workflow = [
-  { title: 'Sample arrival', detail: 'Drone locker 04 decompress' },
-  { title: 'Sequencing prep', detail: 'Metagenomics + metabolics' },
-  { title: 'Analysis', detail: 'Coral immune response AI fit' },
-  { title: 'Dispatch', detail: 'Upload remedial protocol' },
-]
-
 const Labs = () => {
   const { t } = useTranslation()
+  const workflow = [
+    { title: t('labs.workflowSteps.sample'), detail: t('labs.workflowSteps.sampleDetail') },
+    { title: t('labs.workflowSteps.prep'), detail: t('labs.workflowSteps.prepDetail') },
+    { title: t('labs.workflowSteps.analysis'), detail: t('labs.workflowSteps.analysisDetail') },
+    { title: t('labs.workflowSteps.dispatch'), detail: t('labs.workflowSteps.dispatchDetail') },
+  ]
   const { data } = useQuery({
     queryKey: ['labs'],
     queryFn: fetchLabMetrics,
@@ -42,8 +41,8 @@ const Labs = () => {
 
       <article className="panel workflow">
         <header>
-          <h3>Biofabrication pipeline</h3>
-          <p className="muted-text">Adaptive process</p>
+          <h3>{t('labs.workflowTitle')}</h3>
+          <p className="muted-text">{t('labs.workflowSubtitle')}</p>
         </header>
         <ol>
           {workflow.map((step) => (

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { collections } from '@data/collections'
+import FilterSelect from '@components/common/FilterSelect'
 
 const batchLog = [
   { id: 'BR-482', reagent: 'Cold-press lipid', readyIn: '8h' },
@@ -27,17 +28,12 @@ const Collections = () => {
           <p className="eyebrow">Biovault</p>
           <h2>{t('collections.title')}</h2>
         </div>
-        <label>
-          {t('collections.filterType')}
-          <select value={filter} onChange={(event) => setFilter(event.target.value)}>
-            <option value="all">All</option>
-            {tags.map((tag) => (
-              <option key={tag} value={tag}>
-                {tag}
-              </option>
-            ))}
-          </select>
-        </label>
+        <FilterSelect
+          label={t('collections.filterType')}
+          value={filter}
+          options={[{ value: 'all', label: 'All' }, ...tags.map((tag) => ({ value: tag, label: tag }))]}
+          onChange={(value) => setFilter(value)}
+        />
       </header>
 
       <div className="collection-grid">
@@ -49,19 +45,19 @@ const Collections = () => {
             </header>
             <dl>
               <div>
-                <dt>Temp</dt>
+                <dt>{t('collections.labels.temp')}</dt>
                 <dd>{collection.temperature}</dd>
               </div>
               <div>
-                <dt>pH</dt>
+                <dt>{t('collections.labels.ph')}</dt>
                 <dd>{collection.ph}</dd>
               </div>
               <div>
-                <dt>Samples</dt>
+                <dt>{t('collections.labels.samples')}</dt>
                 <dd>{collection.samples}</dd>
               </div>
               <div>
-                <dt>Curator</dt>
+                <dt>{t('collections.labels.curator')}</dt>
                 <dd>{collection.curator}</dd>
               </div>
             </dl>

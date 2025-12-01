@@ -49,8 +49,8 @@ const Sidebar = () => {
         })}
       </nav>
       <div className="sidebar__summary">
-        <p>Depth buffer stable</p>
-        <small>23 live beacons</small>
+        <p>{t('sidebar.status')}</p>
+        <small>{t('sidebar.beacons')}</small>
       </div>
     </aside>
   )
