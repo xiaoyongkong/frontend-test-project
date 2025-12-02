@@ -1,4 +1,4 @@
-import { Flame, Layers, Library, Microscope, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
+import { Flame, Layers, Library, Microscope, PanelLeftClose, PanelLeftOpen, Power } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router-dom'
 import clsx from 'clsx'
 import { useTranslation } from 'react-i18next'
@@ -61,7 +61,7 @@ const Sidebar = () => {
           <div className={clsx('sidebar__user', sidebarCollapsed && 'sidebar__user--collapsed')}>
             {!sidebarCollapsed && <span>{user.name}</span>}
             <button className="sidebar__logout" type="button" onClick={() => logout()}>
-              ↻
+              <Power size={14} />
             </button>
           </div>
         )}
