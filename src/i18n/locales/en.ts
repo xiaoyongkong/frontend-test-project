@@ -15,6 +15,12 @@ const en = {
       samples: 'Genomic catalog entries',
       missions: 'Active missions',
       partners: 'Community partners',
+      trends: {
+        recoveries: '+12% vs last week',
+        samples: '+213 annotated',
+        missions: '4 remote',
+        partners: '7 new',
+      },
     },
     dashboard: {
       tidalHealth: 'Tidal Health Outlook',
@@ -29,6 +35,23 @@ const en = {
       metrics: {
         health: 'Health index',
         signal: 'Signal strength',
+      },
+      partners: {
+        header: 'Partner telemetry',
+        entries: {
+          samoa: {
+            org: 'Samoa Reef Trust',
+            focus: 'Community watchers',
+          },
+          andes: {
+            org: 'Andes Glider Coop',
+            focus: 'Cold-plume drones',
+          },
+          bahia: {
+            org: 'Bahia Cultural Guild',
+            focus: 'Traditional sonar',
+          },
+        },
       },
     },
     missions: {

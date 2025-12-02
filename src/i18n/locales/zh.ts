@@ -14,6 +14,12 @@ const zh = {
       samples: '基因组条目',
       missions: '执行中任务',
       partners: '合作社群',
+      trends: {
+        recoveries: '+12% 对比上周',
+        samples: '+213 条注释',
+        missions: '4 个远程任务',
+        partners: '新增 7 个',
+      },
     },
     dashboard: {
       tidalHealth: '潮汐健康预测',
@@ -28,6 +34,23 @@ const zh = {
       metrics: {
         health: '健康指数',
         signal: '信号强度',
+      },
+      partners: {
+        header: '合作方遥测',
+        entries: {
+          samoa: {
+            org: '萨摩亚礁信托基金',
+            focus: '社区观察者',
+          },
+          andes: {
+            org: '安第斯滑翔合作社',
+            focus: '冷羽无人机',
+          },
+          bahia: {
+            org: '巴伊亚文化协会',
+            focus: '传统声呐',
+          },
+        },
       },
     },
     missions: {

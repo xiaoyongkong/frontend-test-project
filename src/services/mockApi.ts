@@ -11,20 +11,17 @@ const baseTrend = [
 
 const partnerSignals = [
   {
-    org: 'Samoa Reef Trust',
-    focus: 'Community watchers',
+    id: 'samoa',
     signal: 92,
     delta: 5,
   },
   {
-    org: 'Andes Glider Coop',
-    focus: 'Cold-plume drones',
+    id: 'andes',
     signal: 78,
     delta: 2,
   },
   {
-    org: 'Bahia Cultural Guild',
-    focus: 'Traditional sonar',
+    id: 'bahia',
     signal: 88,
     delta: -3,
   },

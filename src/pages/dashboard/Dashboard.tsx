@@ -18,10 +18,10 @@ const Dashboard = () => {
   return (
     <section className="page dashboard">
       <div className="grid stats-grid">
-        <StatCard label={t('stats.recoveries')} value="1,208" trend="+12% vs last week" />
-        <StatCard label={t('stats.samples')} value="8.3k" trend="+213 annotated" />
-        <StatCard label={t('stats.missions')} value="12" trend="4 remote" />
-        <StatCard label={t('stats.partners')} value="58" trend="7 new" />
+        <StatCard label={t('stats.recoveries')} value="1,208" trend={t('stats.trends.recoveries')} />
+        <StatCard label={t('stats.samples')} value="8.3k" trend={t('stats.trends.samples')} />
+        <StatCard label={t('stats.missions')} value="12" trend={t('stats.trends.missions')} />
+        <StatCard label={t('stats.partners')} value="58" trend={t('stats.trends.partners')} />
       </div>
 
       <div className="grid">
@@ -68,14 +68,14 @@ const Dashboard = () => {
         <article className="panel signal-panel">
           <header>
             <h2>{t('dashboard.signalBoost')}</h2>
-            <p className="muted-text">Partner telemetry</p>
+            <p className="muted-text">{t('dashboard.partners.header')}</p>
           </header>
           <ul>
             {partners?.map((partner) => (
-              <li key={partner.org}>
+              <li key={partner.id}>
                 <div>
-                  <strong>{partner.org}</strong>
-                  <p>{partner.focus}</p>
+                  <strong>{t(`dashboard.partners.entries.${partner.id}.org`)}</strong>
+                  <p>{t(`dashboard.partners.entries.${partner.id}.focus`)}</p>
                 </div>
                 <span>
                   {partner.signal}
