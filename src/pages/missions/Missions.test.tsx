@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { fireEvent, screen } from '@testing-library/react'
-import Missions from '@pages/Missions'
+import Missions from '@pages/missions/Missions'
 import { renderWithProviders } from '@/test-utils'
 
 describe('Missions page', () => {

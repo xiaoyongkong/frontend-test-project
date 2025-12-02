@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import clsx from 'clsx'
 import { useTranslation } from 'react-i18next'
 import { useGlobalDispatch, useGlobalState } from '@state/globalContext'
+import { useAuth } from '@state/AuthContext'
 
 const navItems = [
   { to: '/', icon: Layers, key: 'dashboard' },
@@ -16,9 +17,10 @@ const Sidebar = () => {
   const dispatch = useGlobalDispatch()
   const { t } = useTranslation()
   const location = useLocation()
+  const { user, logout } = useAuth()
 
   return (
-    <aside className={clsx('sidebar', sidebarCollapsed && 'sidebar--collapsed')}>
+    <aside className={clsx('sidebar sidebar--fixed', sidebarCollapsed && 'sidebar--collapsed')}>
       <button
         className="sidebar__toggle"
         onClick={() => dispatch({ type: 'toggle-sidebar' })}
@@ -48,9 +50,21 @@ const Sidebar = () => {
           )
         })}
       </nav>
-      <div className="sidebar__summary">
-        <p>{t('sidebar.status')}</p>
-        <small>{t('sidebar.beacons')}</small>
+      <div className="sidebar__footer">
+        {!sidebarCollapsed && (
+          <div className="sidebar__summary">
+            <p>{t('sidebar.status')}</p>
+            <small>{t('sidebar.beacons')}</small>
+          </div>
+        )}
+        {user && (
+          <div className={clsx('sidebar__user', sidebarCollapsed && 'sidebar__user--collapsed')}>
+            {!sidebarCollapsed && <span>{user.name}</span>}
+            <button className="sidebar__logout" type="button" onClick={() => logout()}>
+              ↻
+            </button>
+          </div>
+        )}
       </div>
     </aside>
   )

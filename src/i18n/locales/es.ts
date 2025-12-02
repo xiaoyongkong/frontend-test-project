@@ -88,6 +88,23 @@ const es = {
     placeholders: {
       search: 'Busca instrumentación, tripulaciones, regiones',
     },
+    auth: {
+      eyebrow: 'Acceso seguro',
+      title: 'Autenticación de tripulación',
+      subtitle: 'Identifícate para desbloquear la red de comando.',
+      username: 'Usuario',
+      password: 'Contraseña',
+      usernamePlaceholder: 'admin',
+      passwordPlaceholder: '••••••',
+      enter: 'Entrar al panel',
+      errors: {
+        required: 'Credenciales obligatorias.',
+        invalid: 'Usuario o contraseña inválidos.',
+      },
+    },
+    userMenu: {
+      logout: 'Cerrar sesión',
+    },
   },
 }
 

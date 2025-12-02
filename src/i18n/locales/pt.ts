@@ -88,6 +88,23 @@ const pt = {
     placeholders: {
       search: 'Busque instrumentos, equipes, regiões',
     },
+    auth: {
+      eyebrow: 'Acesso seguro',
+      title: 'Autenticação da tripulação',
+      subtitle: 'Informe seu usuário para desbloquear o centro de comando.',
+      username: 'Usuário',
+      password: 'Senha',
+      usernamePlaceholder: 'admin',
+      passwordPlaceholder: '••••••',
+      enter: 'Entrar no console',
+      errors: {
+        required: 'Credenciais obrigatórias.',
+        invalid: 'Usuário ou senha inválidos.',
+      },
+    },
+    userMenu: {
+      logout: 'Sair',
+    },
   },
 }
 

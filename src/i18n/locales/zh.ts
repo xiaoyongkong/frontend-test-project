@@ -87,6 +87,23 @@ const zh = {
     placeholders: {
       search: '搜索设备、团队、区域',
     },
+    auth: {
+      eyebrow: '安全通道',
+      title: '队员验证',
+      subtitle: '输入账号以解锁指挥中枢。',
+      username: '账号',
+      password: '密码',
+      usernamePlaceholder: 'admin',
+      passwordPlaceholder: '••••••',
+      enter: '进入控制台',
+      errors: {
+        required: '需要提供凭证。',
+        invalid: '账号或密码无效。',
+      },
+    },
+    userMenu: {
+      logout: '退出',
+    },
   },
 }
 

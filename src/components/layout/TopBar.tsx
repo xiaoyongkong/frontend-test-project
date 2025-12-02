@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import ThemeToggle from '@components/common/ThemeToggle'
 import LanguageToggle from '@components/common/LanguageToggle'
+import { useAuth } from '@state/AuthContext'
 import { useAppSelector } from '@state/store'
 import { collections } from '@data/collections'
 import type { FormEvent } from 'react'
@@ -12,6 +13,7 @@ const TopBar = () => {
   const { t } = useTranslation()
   const [query, setQuery] = useState('')
   const missions = useAppSelector((state) => state.missions.items)
+  useAuth()
   const navigate = useNavigate()
   const options = useMemo(() => {
     const missionOptions = missions.map((mission) => ({
@@ -82,20 +84,21 @@ const TopBar = () => {
             type="search"
             placeholder={t('placeholders.search')}
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              const value = event.target.value
+              setQuery(value)
+              const match = options.find((option) => option.label === value)
+              if (match) {
+                resolveAndNavigate(match.label)
+                setQuery('')
+              }
+            }}
             aria-label={t('placeholders.search')}
             list="search-hints"
           />
           <datalist id="search-hints">
             {options.map((option) => (
-              <option
-                key={option.id}
-                value={option.label}
-                onClick={() => {
-                  resolveAndNavigate(option.label)
-                  setQuery('')
-                }}
-              />
+              <option key={option.id} value={option.label} />
             ))}
           </datalist>
         </form>

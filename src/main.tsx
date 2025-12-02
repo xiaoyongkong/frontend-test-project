@@ -7,6 +7,7 @@ import './index.css'
 import App from '@/App.tsx'
 import { store } from '@state/store'
 import { GlobalProvider } from '@state/globalContext'
+import { AuthProvider } from '@state/AuthContext'
 import './i18n'
 
 const queryClient = new QueryClient()
@@ -16,9 +17,11 @@ createRoot(document.getElementById('root')!).render(
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
-          <GlobalProvider>
-            <App />
-          </GlobalProvider>
+          <AuthProvider>
+            <GlobalProvider>
+              <App />
+            </GlobalProvider>
+          </AuthProvider>
         </BrowserRouter>
       </QueryClientProvider>
     </Provider>

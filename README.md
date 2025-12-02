@@ -10,6 +10,7 @@ Feature-rich React 19 + TypeScript dashboard simulating a reef rescue command ce
 - **Responsive layout** featuring a collapsible sidebar, topbar search, configurable filters, and multiple pages (Dashboard, Missions, Collections, Labs).
 - **Custom dropdown components** so filter menus and language picker respect dark/light themes.
 - **Testing & linting** with Vitest + Testing Library and ESLint 9.
+- **Auth gate** with a lightweight local datastore (`admin` / `admin`) guarding the dashboard routes.
 
 ## Getting Started (Bun)
 
@@ -28,6 +29,10 @@ bun run test
 
 # production build
 bun run build
+
+# default credentials
+# user: admin
+# pass: admin
 ```
 
 ## Docker
@@ -45,6 +50,7 @@ Visit `http://localhost:4173`.
 - `src/state` – Redux slices (missions) + global context for theme/language/sidebar.
 - `src/services` – mock APIs for telemetry and partners.
 - `src/data` – curated specimen collections.
+- `src/pages/auth` – login view protecting the dashboard.
 - `src/i18n.ts` – multilingual resources (EN/PT/ES/ZH).
 
 ## Tests

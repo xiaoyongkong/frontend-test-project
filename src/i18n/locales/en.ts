@@ -88,6 +88,23 @@ const en = {
     placeholders: {
       search: 'Search instrumentation, crews, regions',
     },
+    auth: {
+      eyebrow: 'Secured access',
+      title: 'Crew Authentication',
+      subtitle: 'Identify yourself to unlock the command mesh.',
+      username: 'Username',
+      password: 'Password',
+      usernamePlaceholder: 'admin',
+      passwordPlaceholder: '••••••',
+      enter: 'Enter console',
+      errors: {
+        required: 'Credentials required.',
+        invalid: 'Invalid username or password.',
+      },
+    },
+    userMenu: {
+      logout: 'Sign out',
+    },
   },
 }
 
